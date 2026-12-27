@@ -1,0 +1,232 @@
+{
+ "actions": [],
+ "creation": "2026-08-03 10:18:10.137051",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_lead",
+  "auto_create_lead",
+  "default_lead_source",
+  "default_lead_owner",
+  "section_email",
+  "sales_email",
+  "notify_sales",
+  "sales_email_template",
+  "column_break_email",
+  "send_acknowledgement",
+  "acknowledgement_email_template",
+  "section_whatsapp",
+  "whatsapp_number",
+  "default_country_code",
+  "whatsapp_template",
+  "section_form",
+  "success_message",
+  "section_spam",
+  "enable_spam_protection",
+  "min_fill_seconds",
+  "max_links",
+  "column_break_limits",
+  "rate_limit_count",
+  "rate_limit_window",
+  "duplicate_window_minutes",
+  "section_privacy",
+  "capture_ip_address",
+  "capture_user_agent"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_lead",
+   "fieldtype": "Section Break",
+   "label": "Leads"
+  },
+  {
+   "default": "1",
+   "description": "For enquiries that do not come from a Lead Form, and the default for new forms",
+   "fieldname": "auto_create_lead",
+   "fieldtype": "Check",
+   "label": "Create Leads Automatically"
+  },
+  {
+   "default": "Website",
+   "fieldname": "default_lead_source",
+   "fieldtype": "Link",
+   "label": "Default Lead Source",
+   "options": "UTM Source"
+  },
+  {
+   "fieldname": "default_lead_owner",
+   "fieldtype": "Link",
+   "label": "Default Lead Owner",
+   "options": "User"
+  },
+  {
+   "fieldname": "section_email",
+   "fieldtype": "Section Break",
+   "label": "Email"
+  },
+  {
+   "description": "Comma separated",
+   "fieldname": "sales_email",
+   "fieldtype": "Small Text",
+   "label": "Sales Email Recipients"
+  },
+  {
+   "default": "1",
+   "fieldname": "notify_sales",
+   "fieldtype": "Check",
+   "label": "Notify Sales on New Enquiry"
+  },
+  {
+   "fieldname": "sales_email_template",
+   "fieldtype": "Link",
+   "label": "Sales Email Template",
+   "options": "Email Template"
+  },
+  {
+   "fieldname": "column_break_email",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "send_acknowledgement",
+   "fieldtype": "Check",
+   "label": "Send Customer Acknowledgement"
+  },
+  {
+   "fieldname": "acknowledgement_email_template",
+   "fieldtype": "Link",
+   "label": "Acknowledgement Template",
+   "options": "Email Template"
+  },
+  {
+   "fieldname": "section_whatsapp",
+   "fieldtype": "Section Break",
+   "label": "WhatsApp"
+  },
+  {
+   "description": "With country code",
+   "fieldname": "whatsapp_number",
+   "fieldtype": "Data",
+   "label": "Business WhatsApp Number"
+  },
+  {
+   "default": "968",
+   "description": "Added to local mobile numbers",
+   "fieldname": "default_country_code",
+   "fieldtype": "Data",
+   "label": "Default Country Code"
+  },
+  {
+   "description": "Variables: full_name, email, mobile_number, subject, message, company, source, source_url, name, business_whatsapp",
+   "fieldname": "whatsapp_template",
+   "fieldtype": "Small Text",
+   "label": "WhatsApp Message Template"
+  },
+  {
+   "fieldname": "section_form",
+   "fieldtype": "Section Break",
+   "label": "Forms"
+  },
+  {
+   "fieldname": "success_message",
+   "fieldtype": "Small Text",
+   "label": "Default Success Message"
+  },
+  {
+   "fieldname": "section_spam",
+   "fieldtype": "Section Break",
+   "label": "Spam, Rate Limits and Duplicates"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_spam_protection",
+   "fieldtype": "Check",
+   "label": "Enable Spam Protection"
+  },
+  {
+   "default": "3",
+   "description": "Faster submissions are stored as Spam",
+   "fieldname": "min_fill_seconds",
+   "fieldtype": "Int",
+   "label": "Minimum Fill Time (seconds)",
+   "non_negative": 1
+  },
+  {
+   "default": "3",
+   "fieldname": "max_links",
+   "fieldtype": "Int",
+   "label": "Maximum Links per Submission",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_limits",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "10",
+   "description": "0 disables the limit",
+   "fieldname": "rate_limit_count",
+   "fieldtype": "Int",
+   "label": "Submissions per IP",
+   "non_negative": 1
+  },
+  {
+   "default": "3600",
+   "fieldname": "rate_limit_window",
+   "fieldtype": "Int",
+   "label": "Rate Limit Window (seconds)",
+   "non_negative": 1
+  },
+  {
+   "default": "10",
+   "description": "0 disables duplicate detection",
+   "fieldname": "duplicate_window_minutes",
+   "fieldtype": "Int",
+   "label": "Duplicate Window (minutes)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "section_privacy",
+   "fieldtype": "Section Break",
+   "label": "Privacy"
+  },
+  {
+   "default": "0",
+   "description": "Enable only where your privacy notice and local law permit it",
+   "fieldname": "capture_ip_address",
+   "fieldtype": "Check",
+   "label": "Store IP Address"
+  },
+  {
+   "default": "0",
+   "fieldname": "capture_user_agent",
+   "fieldtype": "Check",
+   "label": "Store Browser User Agent"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-27 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Kreatao",
+ "name": "Lead Management Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Sales Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

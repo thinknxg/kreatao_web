@@ -1,0 +1,29 @@
+.ce-wrap { padding: 6px 2px 24px; transition: opacity .15s; }
+.ce-loading { opacity: .6; }
+.ce-filters { padding: 14px; margin-bottom: 14px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--subtle-fg); }
+.ce-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.ce-chip { padding: 5px 14px; border-radius: 16px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-muted); font-size: 12.5px; font-weight: 600; }
+.ce-chip.active { background: var(--gray-900); border-color: var(--gray-900); color: var(--gray-50); }
+.ce-inputs { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+.ce-inputs label { font-size: 11.5px; color: var(--text-muted); margin: 0; }
+.ce-inputs .frappe-control, .ce-inputs .form-group { margin: 0; min-width: 150px; }
+.ce-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.ce-tile { text-align: left; padding: 12px 14px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--card-bg); color: var(--text-color); }
+.ce-tile:disabled { cursor: default; }
+.ce-tile span { display: block; font-size: 11.5px; color: var(--text-muted); }
+.ce-tile strong { font-size: 22px; }
+.ce-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+.ce-box { border: 1px solid var(--border-color); border-radius: 8px; background: var(--card-bg); padding: 14px; overflow-x: auto; }
+.ce-wide { grid-column: 1 / -1; }
+.ce-none { text-align: center; padding: 30px 0; margin: 0; }
+.ce-list-head { display: flex; justify-content: space-between; align-items: baseline; }
+.ce-card { display: block; margin-bottom: 10px; padding: 14px 18px; border: 1px solid var(--border-color); border-left-width: 4px; border-radius: 6px; background: var(--card-bg); color: var(--text-color); }
+.ce-card:hover { text-decoration: none; color: var(--text-color); box-shadow: var(--shadow-base); }
+.ce-card-top { display: flex; justify-content: space-between; gap: 12px; }
+.ce-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+.ce-right { text-align: right; flex-shrink: 0; }
+.ce-badge { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; color: #fff; }
+.ce-tags { font-size: 11.5px; font-weight: 600; color: var(--text-muted); margin: 8px 0 4px; }
+.ce-message { font-size: 13px; line-height: 1.5; max-height: 4.5em; overflow: hidden; }
+.ce-pager { display: flex; justify-content: flex-end; gap: 8px; }
+@media (max-width: 768px) { .ce-charts { grid-template-columns: minmax(0, 1fr); } }

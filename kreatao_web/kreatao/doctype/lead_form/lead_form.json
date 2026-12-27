@@ -1,0 +1,364 @@
+{
+ "actions": [],
+ "autoname": "field:form_slug",
+ "creation": "2026-08-03 10:18:10.137051",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "form_name",
+  "form_slug",
+  "active",
+  "column_break_basic",
+  "form_title",
+  "description",
+  "submit_button_text",
+  "section_fields",
+  "form_fields",
+  "section_after",
+  "success_message",
+  "redirect_url",
+  "create_contact_enquiry",
+  "auto_create_lead",
+  "column_break_after",
+  "send_email_notification",
+  "send_acknowledgement",
+  "email_template",
+  "acknowledgement_email_template",
+  "sales_email",
+  "assigned_to",
+  "enable_whatsapp",
+  "whatsapp_number",
+  "section_access",
+  "allow_guest_submission",
+  "spam_protection",
+  "column_break_access",
+  "source_label",
+  "allowed_domains",
+  "section_design",
+  "show_title",
+  "primary_color",
+  "button_color",
+  "background_color",
+  "text_color",
+  "input_style",
+  "column_break_design",
+  "border_radius",
+  "form_width",
+  "field_spacing",
+  "font_family",
+  "font_size"
+ ],
+ "fields": [
+  {
+   "fieldname": "form_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Form Name",
+   "reqd": 1
+  },
+  {
+   "description": "Used as the Form ID in embed codes. Cannot be changed later.",
+   "fieldname": "form_slug",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Form Slug",
+   "set_only_once": 1,
+   "unique": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Active (Published)"
+  },
+  {
+   "fieldname": "column_break_basic",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "form_title",
+   "fieldtype": "Data",
+   "label": "Form Title"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "default": "Send Enquiry",
+   "fieldname": "submit_button_text",
+   "fieldtype": "Data",
+   "label": "Submit Button Text"
+  },
+  {
+   "fieldname": "section_fields",
+   "fieldtype": "Section Break",
+   "label": "Fields"
+  },
+  {
+   "fieldname": "form_fields",
+   "fieldtype": "Table",
+   "label": "Form Fields",
+   "options": "Lead Form Field"
+  },
+  {
+   "fieldname": "section_after",
+   "fieldtype": "Section Break",
+   "label": "After Submission"
+  },
+  {
+   "fieldname": "success_message",
+   "fieldtype": "Small Text",
+   "label": "Success Message"
+  },
+  {
+   "description": "Optional. http(s) address or a path starting with /",
+   "fieldname": "redirect_url",
+   "fieldtype": "Data",
+   "label": "Redirect URL"
+  },
+  {
+   "default": "1",
+   "description": "Every submission is stored as a Contact Enquiry.",
+   "fieldname": "create_contact_enquiry",
+   "fieldtype": "Check",
+   "label": "Create Contact Enquiry",
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_create_lead",
+   "fieldtype": "Check",
+   "label": "Automatically Create Lead"
+  },
+  {
+   "fieldname": "column_break_after",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_email_notification",
+   "fieldtype": "Check",
+   "label": "Send Email Notification"
+  },
+  {
+   "default": "0",
+   "fieldname": "send_acknowledgement",
+   "fieldtype": "Check",
+   "label": "Send Customer Acknowledgement"
+  },
+  {
+   "description": "Sales notification",
+   "fieldname": "email_template",
+   "fieldtype": "Link",
+   "label": "Email Template",
+   "options": "Email Template"
+  },
+  {
+   "fieldname": "acknowledgement_email_template",
+   "fieldtype": "Link",
+   "label": "Acknowledgement Template",
+   "options": "Email Template"
+  },
+  {
+   "description": "Comma separated. Falls back to Lead Management Settings.",
+   "fieldname": "sales_email",
+   "fieldtype": "Data",
+   "label": "Sales Email"
+  },
+  {
+   "fieldname": "assigned_to",
+   "fieldtype": "Link",
+   "label": "Assigned To",
+   "options": "User"
+  },
+  {
+   "default": "0",
+   "description": "Show a WhatsApp link to the visitor after submitting",
+   "fieldname": "enable_whatsapp",
+   "fieldtype": "Check",
+   "label": "Enable WhatsApp"
+  },
+  {
+   "description": "Business number, with country code",
+   "fieldname": "whatsapp_number",
+   "fieldtype": "Data",
+   "label": "WhatsApp Number"
+  },
+  {
+   "fieldname": "section_access",
+   "fieldtype": "Section Break",
+   "label": "Access and Protection"
+  },
+  {
+   "default": "1",
+   "fieldname": "allow_guest_submission",
+   "fieldtype": "Check",
+   "label": "Allow Guest Submission"
+  },
+  {
+   "default": "1",
+   "fieldname": "spam_protection",
+   "fieldtype": "Check",
+   "label": "Spam Protection"
+  },
+  {
+   "fieldname": "column_break_access",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Website",
+   "description": "Recorded when the visitor has no campaign source",
+   "fieldname": "source_label",
+   "fieldtype": "Data",
+   "label": "Source"
+  },
+  {
+   "description": "One host per line, such as www.example.com. Empty allows any website.",
+   "fieldname": "allowed_domains",
+   "fieldtype": "Small Text",
+   "label": "Allowed Domains"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_design",
+   "fieldtype": "Section Break",
+   "label": "Design"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_title",
+   "fieldtype": "Check",
+   "label": "Show Title"
+  },
+  {
+   "default": "#FF671F",
+   "fieldname": "primary_color",
+   "fieldtype": "Color",
+   "label": "Primary Color"
+  },
+  {
+   "default": "#242019",
+   "fieldname": "button_color",
+   "fieldtype": "Color",
+   "label": "Button Color"
+  },
+  {
+   "default": "#FFFFFF",
+   "fieldname": "background_color",
+   "fieldtype": "Color",
+   "label": "Background Color"
+  },
+  {
+   "default": "#242019",
+   "fieldname": "text_color",
+   "fieldtype": "Color",
+   "label": "Text Color"
+  },
+  {
+   "default": "Outlined",
+   "fieldname": "input_style",
+   "fieldtype": "Select",
+   "label": "Input Style",
+   "options": "Outlined\nFilled\nUnderlined"
+  },
+  {
+   "fieldname": "column_break_design",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "8",
+   "fieldname": "border_radius",
+   "fieldtype": "Int",
+   "label": "Border Radius (px)",
+   "non_negative": 1
+  },
+  {
+   "default": "640",
+   "fieldname": "form_width",
+   "fieldtype": "Int",
+   "label": "Form Width (px)",
+   "non_negative": 1
+  },
+  {
+   "default": "16",
+   "fieldname": "field_spacing",
+   "fieldtype": "Int",
+   "label": "Field Spacing (px)",
+   "non_negative": 1
+  },
+  {
+   "default": "System",
+   "fieldname": "font_family",
+   "fieldtype": "Select",
+   "label": "Font",
+   "options": "System\nSans Serif\nSerif\nMonospace\nInherit"
+  },
+  {
+   "default": "15",
+   "fieldname": "font_size",
+   "fieldtype": "Int",
+   "label": "Font Size (px)",
+   "non_negative": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-27 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Kreatao",
+ "name": "Lead Form",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Website Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Sales User"
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "form_name,form_title",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "form_name",
+ "track_changes": 1
+}

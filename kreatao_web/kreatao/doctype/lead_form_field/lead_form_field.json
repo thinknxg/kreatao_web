@@ -1,0 +1,129 @@
+{
+ "actions": [],
+ "creation": "2026-08-03 10:18:10.137051",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "label",
+  "fieldname",
+  "fieldtype",
+  "reqd",
+  "visible",
+  "width",
+  "sort_order",
+  "column_break_field",
+  "placeholder",
+  "options",
+  "help_text",
+  "default_value",
+  "min_length",
+  "max_length"
+ ],
+ "fields": [
+  {
+   "columns": 2,
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Label",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "fieldname",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Field Name"
+  },
+  {
+   "columns": 2,
+   "default": "Text",
+   "fieldname": "fieldtype",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Field Type",
+   "options": "Text\nEmail\nPhone\nNumber\nTextarea\nSelect\nRadio\nCheckbox\nDate\nHidden\nURL",
+   "reqd": 1
+  },
+  {
+   "columns": 1,
+   "default": "0",
+   "fieldname": "reqd",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Required"
+  },
+  {
+   "columns": 1,
+   "default": "1",
+   "fieldname": "visible",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Visible"
+  },
+  {
+   "columns": 1,
+   "default": "100",
+   "fieldname": "width",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Width (%)",
+   "options": "25\n33\n50\n66\n75\n100"
+  },
+  {
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "label": "Sort Order"
+  },
+  {
+   "fieldname": "column_break_field",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "placeholder",
+   "fieldtype": "Data",
+   "label": "Placeholder"
+  },
+  {
+   "description": "One per line, for Select and Radio",
+   "fieldname": "options",
+   "fieldtype": "Small Text",
+   "label": "Options"
+  },
+  {
+   "fieldname": "help_text",
+   "fieldtype": "Data",
+   "label": "Help Text"
+  },
+  {
+   "fieldname": "default_value",
+   "fieldtype": "Data",
+   "label": "Default Value"
+  },
+  {
+   "fieldname": "min_length",
+   "fieldtype": "Int",
+   "label": "Minimum Length",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "max_length",
+   "fieldtype": "Int",
+   "label": "Maximum Length",
+   "non_negative": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-27 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Kreatao",
+ "name": "Lead Form Field",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

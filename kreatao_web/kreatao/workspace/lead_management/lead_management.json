@@ -1,0 +1,70 @@
+{
+ "app": "kreatao_web",
+ "charts": [],
+ "content": "[{\"id\": \"h\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Lead Management</span>\", \"col\": 12}}, {\"id\": \"s0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Enquiry Dashboard\", \"col\": 4}}, {\"id\": \"s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Contact Enquiries\", \"col\": 4}}, {\"id\": \"s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Lead Forms\", \"col\": 4}}, {\"id\": \"s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Form Designer\", \"col\": 4}}, {\"id\": \"s4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Conversion Report\", \"col\": 4}}, {\"id\": \"s5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Settings\", \"col\": 4}}]",
+ "creation": "2026-12-27 12:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "icon": "inbox",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Lead Management",
+ "links": [],
+ "modified": "2026-12-27 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Kreatao",
+ "name": "Lead Management",
+ "number_cards": [],
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Sales Manager"
+  },
+  {
+   "role": "Sales User"
+  },
+  {
+   "role": "Website Manager"
+  }
+ ],
+ "shortcuts": [
+  {
+   "label": "Enquiry Dashboard",
+   "link_to": "contact-enquiries",
+   "type": "Page"
+  },
+  {
+   "label": "Contact Enquiries",
+   "link_to": "Contact Enquiry",
+   "type": "DocType"
+  },
+  {
+   "label": "Lead Forms",
+   "link_to": "Lead Form",
+   "type": "DocType"
+  },
+  {
+   "label": "Form Designer",
+   "link_to": "lead-form-designer",
+   "type": "Page"
+  },
+  {
+   "label": "Conversion Report",
+   "link_to": "Contact Enquiry Analysis",
+   "type": "Report"
+  },
+  {
+   "label": "Settings",
+   "link_to": "Lead Management Settings",
+   "type": "DocType"
+  }
+ ],
+ "title": "Lead Management",
+ "type": "Workspace"
+}

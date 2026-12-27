@@ -8,7 +8,7 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["erpnext"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -258,10 +258,18 @@ app_license = "mit"
 
 
 doc_events = {
-	"Contact Enquiry": {
-		"after_insert": "kreatao_web.api.auto_convert_to_lead"
-	}
+	"Customer": {"after_insert": "kreatao_web.services.leads.mark_converted"},
 }
+
+before_install = "kreatao_web.setup.ensure_lead_source"
+after_install = "kreatao_web.setup.ensure_defaults"
+
+jinja = {"methods": ["kreatao_web.services.render.lead_form"]}
+
+# Mounts any <div data-kreatao-form="..."> on this site's own website pages.
+web_include_js = ["/assets/kreatao_web/js/lead-form-embed.js"]
+
+website_route_rules = [{"from_route": "/lead-form/<slug>", "to_route": "lead_form"}]
 
 fixtures = [
 	{"dt": "Builder Page"},
