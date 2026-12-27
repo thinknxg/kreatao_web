@@ -1,25 +1,66 @@
 {
  "actions": [],
- "allow_bulk_edit": 1,
- "allow_rename": 1,
- "autoname": "CE-.#####",
+ "allow_import": 1,
+ "autoname": "naming_series:",
  "creation": "2026-08-03 10:18:10.137051",
  "doctype": "DocType",
- "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
+  "naming_series",
   "full_name",
   "email",
+  "mobile_number",
   "company",
+  "column_break_contact",
+  "status",
+  "assigned_to",
+  "lead",
+  "submitted_on",
+  "section_enquiry",
+  "subject",
   "topic",
   "message",
-  "status",
-  "lead"
+  "form_data",
+  "answers_html",
+  "section_lead",
+  "lead_html",
+  "section_source",
+  "source",
+  "form_id",
+  "source_url",
+  "column_break_source",
+  "campaign",
+  "medium",
+  "ip_address",
+  "user_agent",
+  "section_contacted",
+  "email_sent",
+  "email_sent_on",
+  "acknowledgement_sent",
+  "column_break_whatsapp",
+  "whatsapp_contacted",
+  "whatsapp_opened_on",
+  "section_activity",
+  "email_log_html",
+  "section_notes",
+  "notes",
+  "fingerprint",
+  "submission_key"
  ],
  "fields": [
   {
+   "default": "CE-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "no_copy": 1,
+   "options": "CE-.#####",
+   "set_only_once": 1
+  },
+  {
    "fieldname": "full_name",
    "fieldtype": "Data",
+   "in_global_search": 1,
    "in_list_view": 1,
    "label": "Full Name",
    "reqd": 1
@@ -27,9 +68,20 @@
   {
    "fieldname": "email",
    "fieldtype": "Data",
+   "in_global_search": 1,
    "in_list_view": 1,
    "label": "Email",
-   "reqd": 1
+   "options": "Email",
+   "search_index": 1
+  },
+  {
+   "description": "Required for new enquiries",
+   "fieldname": "mobile_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Mobile Number",
+   "options": "Phone",
+   "search_index": 1
   },
   {
    "fieldname": "company",
@@ -37,10 +89,58 @@
    "label": "Company"
   },
   {
+   "fieldname": "column_break_contact",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "New",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "New\nContacted\nQualified\nConverted\nClosed\nSpam",
+   "search_index": 1
+  },
+  {
+   "fieldname": "assigned_to",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Assigned To",
+   "options": "User",
+   "search_index": 1
+  },
+  {
+   "fieldname": "lead",
+   "fieldtype": "Link",
+   "label": "Lead",
+   "no_copy": 1,
+   "options": "Lead",
+   "read_only": 1
+  },
+  {
+   "fieldname": "submitted_on",
+   "fieldtype": "Datetime",
+   "label": "Submitted On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_enquiry",
+   "fieldtype": "Section Break",
+   "label": "Enquiry"
+  },
+  {
+   "fieldname": "subject",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "label": "Subject"
+  },
+  {
    "fieldname": "topic",
    "fieldtype": "Select",
    "label": "Topic",
-   "options": "ERP\nCRM\nHR\nHelpdesk\nIndustry Solution\nBranding\nWeb Development\nCloud Solutions\nBusiness Revitalization\nOther"
+   "options": "\nERP\nCRM\nHR\nHelpdesk\nIndustry Solution\nBranding\nWeb Development\nCloud Solutions\nBusiness Revitalization\nOther"
   },
   {
    "fieldname": "message",
@@ -48,27 +148,176 @@
    "label": "Message"
   },
   {
-   "default": "New",
-   "fieldname": "status",
-   "fieldtype": "Select",
-   "label": "Status",
-   "options": "New\nContacted\nClosed"
+   "fieldname": "form_data",
+   "fieldtype": "Long Text",
+   "hidden": 1,
+   "label": "Form Data",
+   "no_copy": 1,
+   "print_hide": 1
   },
   {
-   "fieldname": "lead",
+   "fieldname": "answers_html",
+   "fieldtype": "HTML",
+   "label": "Additional Answers"
+  },
+  {
+   "depends_on": "lead",
+   "fieldname": "section_lead",
+   "fieldtype": "Section Break",
+   "label": "Linked Lead"
+  },
+  {
+   "fieldname": "lead_html",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "section_source",
+   "fieldtype": "Section Break",
+   "label": "Source"
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Source",
+   "search_index": 1
+  },
+  {
+   "fieldname": "form_id",
    "fieldtype": "Link",
-   "label": "Converted Lead",
-   "options": "Lead",
+   "in_standard_filter": 1,
+   "label": "Lead Form",
+   "no_copy": 1,
+   "options": "Lead Form",
+   "search_index": 1
+  },
+  {
+   "fieldname": "source_url",
+   "fieldtype": "Small Text",
+   "label": "Source URL"
+  },
+  {
+   "fieldname": "column_break_source",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "campaign",
+   "fieldtype": "Data",
+   "label": "Campaign"
+  },
+  {
+   "fieldname": "medium",
+   "fieldtype": "Data",
+   "label": "Medium"
+  },
+  {
+   "fieldname": "ip_address",
+   "fieldtype": "Data",
+   "label": "IP Address",
+   "no_copy": 1,
    "read_only": 1
+  },
+  {
+   "fieldname": "user_agent",
+   "fieldtype": "Small Text",
+   "label": "User Agent",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_contacted",
+   "fieldtype": "Section Break",
+   "label": "Communication"
+  },
+  {
+   "default": "0",
+   "description": "Sales email added to the email queue",
+   "fieldname": "email_sent",
+   "fieldtype": "Check",
+   "label": "Email Sent",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "email_sent_on",
+   "fieldtype": "Datetime",
+   "label": "Email Queued On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "acknowledgement_sent",
+   "fieldtype": "Check",
+   "label": "Acknowledgement Queued",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_whatsapp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "WhatsApp was opened from this record. Delivery is not tracked.",
+   "fieldname": "whatsapp_contacted",
+   "fieldtype": "Check",
+   "label": "WhatsApp Contacted",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "whatsapp_opened_on",
+   "fieldtype": "Datetime",
+   "label": "WhatsApp Last Opened On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_activity",
+   "fieldtype": "Section Break",
+   "label": "Email Delivery"
+  },
+  {
+   "fieldname": "email_log_html",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "section_notes",
+   "fieldtype": "Section Break",
+   "label": "Internal Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text Editor",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "fingerprint",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "submission_key",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1,
+   "unique": 1
   }
  ],
- "grid_page_length": 50,
- "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-08-04 10:31:21.638362",
+ "modified": "2026-12-27 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Kreatao",
  "name": "Contact Enquiry",
+ "naming_rule": "By \"Naming Series\" field",
  "owner": "Administrator",
  "permissions": [
   {
@@ -82,11 +331,36 @@
    "role": "System Manager",
    "share": 1,
    "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "write": 1
   }
  ],
  "row_format": "Dynamic",
- "rows_threshold_for_grid_search": 20,
+ "search_fields": "full_name,email,mobile_number,company,subject",
+ "show_title_field_in_link": 0,
  "sort_field": "creation",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "full_name",
+ "track_changes": 1,
+ "track_views": 1
 }

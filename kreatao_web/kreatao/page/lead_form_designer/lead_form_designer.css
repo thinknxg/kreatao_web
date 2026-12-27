@@ -1,0 +1,40 @@
+.lfd-bar { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 8px 0 12px; }
+.lfd-grid { display: grid; grid-template-columns: 200px minmax(0, 1fr) 300px; gap: 14px; align-items: start; }
+.lfd-grid.lfd-previewing { grid-template-columns: minmax(0, 1fr); }
+.lfd-grid.lfd-previewing .lfd-panel { display: none; }
+.lfd-panel { border: 1px solid var(--border-color); border-radius: var(--border-radius-lg, 10px); background: var(--card-bg); padding: 12px; position: sticky; top: 60px; max-height: calc(100vh - 80px); overflow: auto; }
+.lfd-panel h6 { text-transform: uppercase; letter-spacing: .05em; font-size: 11px; color: var(--text-muted); margin: 4px 0 8px; }
+.lfd-item { display: block; width: 100%; text-align: left; margin: 0 0 6px; padding: 8px 10px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--fg-color); color: var(--text-color); cursor: grab; font-size: 13px; }
+.lfd-item:hover { border-color: var(--text-muted); }
+.lfd-stage { min-width: 0; padding: 24px 12px; border-radius: var(--border-radius-lg, 10px); background: var(--subtle-fg); min-height: 420px; }
+.lfd-canvas { margin: 0 auto; transition: max-width .15s; }
+.lfd-canvas[data-device="tablet"] { max-width: 640px; }
+.lfd-canvas[data-device="mobile"] { max-width: 375px; }
+.lfd-canvas .klf { box-shadow: var(--shadow-sm); }
+.lfd-canvas .klf-title { color: inherit; }
+.lfd-field { position: relative; border-radius: 6px; outline: 1px dashed transparent; outline-offset: 6px; cursor: pointer; }
+.lfd-field:hover { outline-color: var(--gray-500); }
+.lfd-field.lfd-selected { outline: 2px solid var(--primary); }
+.lfd-field.lfd-invisible > :not(.lfd-tools) { opacity: .4; }
+.lfd-field .klf-input, .lfd-field .klf-choice, .lfd-field .klf-label { pointer-events: none; }
+.lfd-tools { position: absolute; top: -14px; right: 0; display: none; gap: 2px; background: var(--fg-color); border: 1px solid var(--border-color); border-radius: 6px; padding: 1px; z-index: 2; box-shadow: var(--shadow-sm); }
+.lfd-field:hover .lfd-tools, .lfd-field:focus-within .lfd-tools, .lfd-field.lfd-selected .lfd-tools { display: flex; }
+.lfd-tools button { border: 0; background: none; color: var(--text-color); padding: 1px 6px; font-size: 13px; }
+.lfd-handle { cursor: grab; }
+.lfd-canvas .klf-grid > .lfd-item { grid-column: 1 / -1; }
+.lfd-drop { grid-column: 1 / -1; padding: 32px; text-align: center; border: 2px dashed var(--border-color); border-radius: 8px; color: var(--text-muted); }
+.lfd-tabs { display: flex; gap: 4px; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); }
+.lfd-tabs button { border: 0; background: none; padding: 6px 10px; color: var(--text-muted); border-bottom: 2px solid transparent; }
+.lfd-tabs button.active { color: var(--text-color); border-bottom-color: var(--primary); font-weight: 600; }
+.lfd-control { margin-bottom: 10px; }
+.lfd-control > label { font-size: 12px; color: var(--text-muted); margin-bottom: 3px; }
+.lfd-control input[type="color"] { height: 34px; padding: 3px; }
+.lfd-check { display: flex; gap: 8px; align-items: center; margin: 0; cursor: pointer; }
+.lfd-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; padding: 12px 0; }
+.lfd-card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left; padding: 18px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--card-bg); color: var(--text-color); }
+.lfd-card:hover { box-shadow: var(--shadow-base); }
+.lfd-empty { text-align: center; padding: 60px 20px; }
+@media (max-width: 992px) {
+	.lfd-grid { grid-template-columns: minmax(0, 1fr); }
+	.lfd-panel { position: static; max-height: none; }
+}
