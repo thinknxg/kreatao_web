@@ -19,6 +19,7 @@ frappe.pages["contact-enquiries"].on_page_load = function (wrapper) {
 		from_date: "",
 		to_date: "",
 		source: "",
+		website: "",
 		form_id: "",
 		assigned_to: "",
 		sort: "desc",
@@ -43,6 +44,9 @@ frappe.pages["contact-enquiries"].on_page_load = function (wrapper) {
 					<label>${__("From")} <input type="date" class="form-control input-xs ce-from"></label>
 					<label>${__("To")} <input type="date" class="form-control input-xs ce-to"></label>
 					<label>${__("Source")} <input type="text" class="form-control input-xs ce-source"></label>
+					<label>${__(
+						"Website"
+					)} <input type="text" class="form-control input-xs ce-website" placeholder="example.com"></label>
 					<label>${__("Lead Form")} <div class="ce-form"></div></label>
 					<label>${__("Assigned To")} <div class="ce-assignee"></div></label>
 					<label>${__("Order")} <select class="form-control input-xs ce-sort">
@@ -60,6 +64,7 @@ frappe.pages["contact-enquiries"].on_page_load = function (wrapper) {
 				)}</h6><div data-chart="by_date"></div></section>
 				<section class="ce-box"><h6>${__("By status")}</h6><div data-chart="by_status"></div></section>
 				<section class="ce-box"><h6>${__("By source")}</h6><div data-chart="by_source"></div></section>
+				<section class="ce-box"><h6>${__("By website")}</h6><div data-chart="by_website"></div></section>
 				<section class="ce-box"><h6>${__("By form")}</h6><div data-chart="by_form"></div></section>
 				<section class="ce-box"><h6>${__(
 					"Sales representatives"
@@ -116,6 +121,10 @@ frappe.pages["contact-enquiries"].on_page_load = function (wrapper) {
 		state.source = this.value.trim();
 		reload();
 	});
+	$wrap.find(".ce-website").on("change", function () {
+		state.website = this.value.trim();
+		reload();
+	});
 	$wrap.find(".ce-sort").on("change", function () {
 		state.sort = this.value;
 		reload();
@@ -126,10 +135,11 @@ frappe.pages["contact-enquiries"].on_page_load = function (wrapper) {
 			from_date: "",
 			to_date: "",
 			source: "",
+			website: "",
 			form_id: "",
 			assigned_to: "",
 		});
-		$wrap.find(".ce-from, .ce-to, .ce-source").val("");
+		$wrap.find(".ce-from, .ce-to, .ce-source, .ce-website").val("");
 		controls.forEach((c) => c.set_value(""));
 		reload();
 	});
@@ -214,7 +224,7 @@ frappe.pages["contact-enquiries"].on_page_load = function (wrapper) {
 	function card(d) {
 		const color = STATUS_COLOR[d.status] || "#8a8178";
 		const contact = [d.email, d.mobile_number, d.company].filter(Boolean).map(esc).join(" · ");
-		const tags = [d.subject || d.topic, d.source, d.form_id, d.lead]
+		const tags = [d.subject || d.topic, d.website, d.source, d.form_id, d.lead]
 			.filter(Boolean)
 			.map(esc)
 			.join(" · ");
@@ -283,6 +293,7 @@ frappe.pages["contact-enquiries"].on_page_load = function (wrapper) {
 					);
 					chart("by_status", message.by_status, "bar", "#3B82C4");
 					chart("by_source", message.by_source, "bar", "#4C9A6A");
+					chart("by_website", message.by_website, "bar", "#C08A2D");
 					chart("by_form", message.by_form, "bar", "#8A63C9");
 					reps(message.by_assignee);
 				}),

@@ -8,7 +8,7 @@ from frappe.utils import cint, escape_html, now_datetime, validate_email_address
 
 from kreatao_web.services import emails, leads, settings, spam, whatsapp
 from kreatao_web.services.context import answers
-from kreatao_web.services.forms import clean_url
+from kreatao_web.services.forms import clean_url, website_of
 
 
 class ContactEnquiry(Document):
@@ -28,6 +28,7 @@ class ContactEnquiry(Document):
 			frappe.throw(_("Enter a valid mobile number"), frappe.InvalidPhoneNumberError)
 		if self.source_url:
 			self.source_url = clean_url(self.source_url)
+		self.website = website_of(self.source_url)
 
 	def before_insert(self):
 		self.submitted_on = self.submitted_on or now_datetime()

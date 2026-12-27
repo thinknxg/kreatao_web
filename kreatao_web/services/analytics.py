@@ -5,8 +5,10 @@ from frappe import _
 from frappe.query_builder.functions import Count, Date
 from frappe.utils import flt, getdate
 
+from kreatao_web.services.forms import website_of
+
 STATUSES = ("New", "Contacted", "Qualified", "Converted", "Closed", "Spam")
-GROUPABLE = ("status", "source", "form_id", "assigned_to", "date")
+GROUPABLE = ("status", "source", "form_id", "website", "assigned_to", "date")
 
 
 def build_filters(filters, ignore_status=False):
@@ -19,6 +21,9 @@ def build_filters(filters, ignore_status=False):
 	for key in ("status", "source", "form_id", "assigned_to"):
 		if filters.get(key) and not (ignore_status and key == "status"):
 			out.append([key, "=", str(filters[key])])
+	if filters.website:
+		# Accept a pasted address as well as a bare domain.
+		out.append(["website", "=", website_of(filters.website) or str(filters.website)])
 	return out
 
 

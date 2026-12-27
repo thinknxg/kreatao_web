@@ -26,6 +26,7 @@ def get_dashboard(filters: str | dict | None = None):
 		"by_status": summarise(filters, "status"),
 		"by_source": summarise(filters, "source")[:10],
 		"by_form": summarise(filters, "form_id")[:10],
+		"by_website": summarise(filters, "website")[:10],
 		"by_assignee": summarise(filters, "assigned_to")[:20],
 	}
 
@@ -49,6 +50,7 @@ def get_enquiries(filters: str | dict | None = None, start: int = 0, sort: str =
 			"status",
 			"source",
 			"form_id",
+			"website",
 			"assigned_to",
 			"lead",
 			"creation",

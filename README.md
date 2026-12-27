@@ -113,11 +113,18 @@ A failure in step 3 or 4 is written to the Error Log and the enquiry timeline; t
 When a Customer is created from the Lead, the enquiry status becomes **Converted**.
 Conversion rate is converted enquiries divided by all enquiries excluding Spam.
 
+### Where an enquiry came from
+
+Each enquiry records the **Lead Form** and the **Source URL**. **Website** is the domain of that address
+without `www.`, and can be filtered in the list, dashboard and conversion report. The default sales email
+shows the form name and website. Enquiries from the original `submit_contact_form` endpoint have neither.
+The address is reported by the visitor's browser, so treat it as information, not proof.
+
 ### Email and WhatsApp
 
 Emails use Frappe's Email Queue. "Email Sent" means **queued**; the delivery status of each queued mail
 is shown on the enquiry. Email Templates can use `full_name`, `email`, `mobile_number`, `subject`,
-`message`, `company`, `source`, `source_url`, `enquiry_id` and `answers`. The built-in acknowledgement
+`message`, `company`, `source`, `source_url`, `website`, `form_name`, `enquiry_id` and `answers`. The built-in acknowledgement
 does not repeat what the visitor typed, and is limited to three per address per hour; keep that in mind
 when writing your own template, because anyone can type someone else's address into a public form.
 

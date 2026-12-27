@@ -7,6 +7,7 @@ GROUPS = {
 	"Status": "status",
 	"Source": "source",
 	"Lead Form": "form_id",
+	"Website": "website",
 	"Assigned To": "assigned_to",
 	"Date": "date",
 }

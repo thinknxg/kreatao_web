@@ -57,6 +57,8 @@ def _sales_content(enquiry, config):
 		(_("Company"), "company"),
 		(_("Subject"), "subject"),
 		(_("Message"), "message"),
+		(_("Lead Form"), "form_name"),
+		(_("Website"), "website"),
 		(_("Source"), "source"),
 		(_("Source URL"), "source_url"),
 	]

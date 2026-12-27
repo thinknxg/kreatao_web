@@ -41,10 +41,25 @@ def clean_text(value, max_length=140, multiline=False):
 
 def clean_url(value):
 	value = str(value or "").strip()[:1000]
-	parts = urlsplit(value)
+	try:
+		parts = urlsplit(value)
+	except ValueError:
+		return ""
 	if parts.scheme in ("http", "https") and parts.netloc and not re.search(r"[\s<>\"']", value):
 		return value
 	return ""
+
+
+def website_of(value):
+	"""Domain of a page address or typed domain: lower case, without "www." or port."""
+	value = str(value or "").strip()
+	if value and "://" not in value:
+		value = f"https://{value}"
+	try:
+		host = urlsplit(value).hostname or ""
+	except ValueError:
+		return ""
+	return host.removeprefix("www.")[:140]
 
 
 def clean_values(values):
